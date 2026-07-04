@@ -1,12 +1,14 @@
-This is a record of how this project got running.
-Please replace the files in the original project with the files provided here as needed, and check for any other commands that need to be run through the following conversation. If necessary, please translate the following conversation yourself.
+transformer-explainer (https://github.com/poloclub/transformer-explainer) is a great project explaining transformer architecture. This is a record of how this project got running.  
+Please replace the files in the original project with the files provided here as needed, and check for any other commands that need to be run through the following conversation. If necessary, please translate the following conversation yourself.  
 Environment: VS Code Copilot，Claude Sonnet 4.6, High 1M, Agent mode. 20260704.
-
-
-**Prompt:**
+  
+  
+  
+  
+### Prompt:  
 帮我把这个项目跑起来，我卡在了 npm install 这一步，通过之后应该就可以 npm run dev 了
 
-**Answer:**
+### Answer:
 先看一下具体报错，再决定最优方案。 
 
 已添加 1 个待办事项
@@ -19,9 +21,9 @@ Completed with input: npm install 2>&1 | Select-Object -Last 40
 Replacing 1 lines with 1 lines in [](file:///d%3A/Jupyter_Lab/transformer-explainer/package.json)
 
 
-```
 
-```
+
+
 
 
 Ran terminal command: npm install 2>&1 | Select-Object -Last 30
@@ -50,31 +52,31 @@ Ran terminal command: npm run dev 2>&1
 
 已进行更改。
 
-**Prompt:**
-页面中报错 ```
+### Prompt:  
+页面中报错 
 [plugin:vite-plugin-svelte:preprocess] Error while preprocessing D:/Jupyter_Lab/transformer-explainer/src/routes/+layout.svelte - [sass] Can't find stylesheet to import.
 [34m  ╷[0m
 [34m1 │[0m @import [31m'src/styles/variables.scss'[0m;
 [34m  │[0m [31m        ^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
 [34m  ╵[0m
   src\routes\+layout.svelte.vite-preprocess.scss 1:9  root stylesheet
-```
 
-```
+
+
 D:/Jupyter_Lab/transformer-explainer/src/routes/+layout.svelte
-```
 
-```
 
-```
 
-```
 
-```
+
+
+
+
+
 Click outside, press Esc key, or fix the code to dismiss.
 You can also disable this overlay by setting `server.hmr.overlay` to `false` in `vite.config.ts`.
 
-**Answer:**
+### Answer:  
 先同时查看 `+layout.svelte` 和 vite.config.ts 来理解根因。  
 
 Read [](file:///d%3A/Jupyter_Lab/transformer-explainer/vite.config.ts)
@@ -90,9 +92,9 @@ Read [](file:///d%3A/Jupyter_Lab/transformer-explainer/src/styles/variables.scss
 Replacing 12 lines with 16 lines in [](file:///d%3A/Jupyter_Lab/transformer-explainer/vite.config.ts)
 
 
-```
 
-```
+
+
 修改完成。原因说明：
 
 - **Vite 5**：SCSS `additionalData` 中的路径相对项目根目录解析，variables.scss 可以找到
@@ -105,9 +107,9 @@ dev server 支持热更新，保存 vite.config.ts 后会自动重启，刷新�
 已进行更改。
 
 
-**Prompt:**
+### Prompt:  
 启动后报错
-```
+
 Something went wrong installing the "sharp" module
 
 Cannot find module '../build/Release/sharp-win32-x64.node'
@@ -120,17 +122,17 @@ Possible solutions:
 - Install with verbose logging and look for errors: "npm install --ignore-scripts=false --foreground-scripts --verbose sharp"
 - Install for the current win32-x64 runtime: "npm install --platform=win32 --arch=x64 sharp"
 - Consult the installation documentation: https://sharp.pixelplumbing.com/install
-```
 
-```
 
-```
 
-```
 
-```
 
-```
+
+
+
+
+
+
 Error: 
 Something went wrong installing the "sharp" module
 
@@ -154,11 +156,11 @@ Possible solutions:
     at require (node:internal/modules/helpers:152:16)
     at Object.<anonymous> (D:\Jupyter_Lab\transformer-explainer\node_modules\sharp\lib\constructor.js:11:1)
     at Module._compile (node:internal/modules/cjs/loader:1812:14
-```
+
 Click outside, press Esc key, or fix the code to dismiss.
 You can also disable this overlay by setting `server.hmr.overlay` to `false` in `vite.config.ts`.
 
-**Answer:**
+### Answer:  
 `--ignore-scripts` 跳过了 sharp 的原生二进制下载，现在缺少 `.node` 文件。需要单独给 sharp 指定国内镜像重新安装。先查一下 sharp 版本： 
 
 Ran terminal command: Get-Content node_modules\sharp\package.json | Select-String '"version"' | Select-Object -First 1
